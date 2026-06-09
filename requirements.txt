@@ -1,0 +1,28 @@
+# Core data stack
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.13.1
+
+# Database
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+python-dotenv==1.0.1
+
+# Reporting — Excel
+openpyxl==3.1.5
+xlsxwriter==3.2.0
+
+# Reporting — PDF
+reportlab==4.2.5
+matplotlib==3.9.4
+Pillow==11.3.0
+
+# Utilities
+faker==28.4.1
+tenacity==9.0.0
+rich==13.9.4
+tabulate==0.9.0
+
+# Testing
+pytest==8.3.3
+pytest-mock==3.14.0

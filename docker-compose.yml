@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sales_analytics_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-sales_analytics}
+      POSTGRES_USER: ${DB_USER:-analyst}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-analytics_2024}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata_sales:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./sql/views.sql:/docker-entrypoint-initdb.d/02_views.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-analyst} -d ${DB_NAME:-sales_analytics}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  pgdata_sales:
+    name: sales_analytics_pgdata
